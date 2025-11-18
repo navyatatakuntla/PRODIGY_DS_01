@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neon Dark Navigation — Premium UI</title>
+  <style>
+    /* ===== Reset & base ===== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:#06060b;}
+    a{text-decoration:none;color:inherit}
+
+    /* ===== Background animated gradient (subtle) ===== */
+    :root{
+      --accent-1:#7c3aed; /* purple */
+      --accent-2:#06b6d4; /* teal */
+      --accent-3:#ff6a00; /* orange */
+      --nav-height:72px;
+    }
+    body::before{
+      content:'';position:fixed;inset:0;z-index:-2;filter:blur(40px) saturate(120%);background:conic-gradient(from 180deg at 50% 50%, rgba(124,58,237,0.12), rgba(6,182,212,0.08), rgba(255,106,0,0.06), rgba(124,58,237,0.12));opacity:0.9;animation:spin 20s linear infinite}
+    @keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+    /* subtle stars for space-like feel */
+    .stars{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(#ffffff0d 1px, transparent 1px);background-size:100px 100px;opacity:0.35;mix-blend-mode:screen;}
+
+    /* ===== Navbar ===== */
+    header{position:fixed;top:16px;left:24px;right:24px;height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px) saturate(120%);box-shadow:0 6px 30px rgba(2,6,23,0.6);z-index:50;transition:transform 220ms ease,box-shadow 220ms ease}
+    header.scrolled{box-shadow:0 16px 50px rgba(2,6,23,0.7);transform:translateY(-6px)}
+
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));box-shadow:0 6px 18px rgba(124,58,237,0.18),inset 0 -6px 18px rgba(255,255,255,0.02)}
+    .brand h1{font-size:18px;color:#e6eef8;font-weight:700}
+
+    nav{display:flex;align-items:center;gap:18px}
+    .nav-list{display:flex;gap:18px;align-items:center;list-style:none}
+    .nav-link{position:relative;padding:8px 10px;border-radius:8px;color:#cfe9ff;font-weight:600;transition:transform 160ms cubic-bezier(.2,.9,.2,1),color 160ms}
+
+    /* Neon hover & active underline */
+    .nav-link:hover{transform:translateY(-4px);color:#fff}
+    .nav-link::after{content:'';position:absolute;left:6px;right:6px;height:3px;bottom:-10px;border-radius:6px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));transform:scaleX(0);transform-origin:left center;transition:transform 220ms ease,opacity 220ms}
+    .nav-link:hover::after{transform:scaleX(1);opacity:0.95}
+    .nav-link.active::after{transform:scaleX(1);opacity:1;box-shadow:0 6px 20px rgba(6,182,212,0.18)}
+
+    /* glowing CTA */
+    .cta{padding:10px 14px;border-radius:10px;font-weight:800;color:#06060b;background:linear-gradient(90deg,var(--accent-3),#ffd37a);box-shadow:0 6px 30px rgba(255,106,0,0.18),0 0 24px rgba(255,106,0,0.06);}
+    .cta:hover{transform:translateY(-4px);box-shadow:0 10px 40px rgba(255,106,0,0.28)}
+
+    /* ===== Mobile ===== */
+    .hamburger{display:none;border:none;background:transparent;width:46px;height:46px;border-radius:10px;align-items:center;justify-content:center}
+    .hamburger .bar{width:22px;height:2px;background:#cfe9ff;margin:3px 0;border-radius:2px}
+
+    @media (max-width:880px){
+      header{left:12px;right:12px}
+      .nav-list{position:fixed;right:-320px;top:calc(var(--nav-height) + 24px);width:300px;height:calc(100vh - var(--nav-height) - 48px);background:linear-gradient(180deg, rgba(6,6,11,0.8), rgba(6,6,11,0.7));flex-direction:column;padding:18px;border-radius:12px;gap:12px;box-shadow:0 30px 60px rgba(2,6,23,0.6);transition:right 260ms cubic-bezier(.2,.9,.2,1)}
+      .nav-list.open{right:12px}
+      .hamburger{display:flex}
+      nav > .cta{display:none}
+    }
+
+    /* ===== Main layout ===== */
+    main{padding:calc(var(--nav-height) + 48px) 28px 80px;min-height:100vh}
+    section{min-height:calc(100vh - var(--nav-height) - 80px);display:flex;align-items:center;padding:40px 0}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.03)}
+
+    h1{color:#e6eef8;font-size:36px;margin-bottom:12px}
+    p.lead{color:#bcd9f8;max-width:780px;line-height:1.6}
+
+    /* small helper */
+    .muted{color:#9fb8d9}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header id="navbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h1>NeonWorks</h1>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navList" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul class="nav-list" id="navList">
+        <li><a href="#home" class="nav-link active" data-target="home">Home</a></li>
+        <li><a href="#features" class="nav-link" data-target="features">Features</a></li>
+        <li><a href="#work" class="nav-link" data-target="work">Work</a></li>
+        <li><a href="#team" class="nav-link" data-target="team">Team</a></li>
+        <li><a href="#contact" class="nav-link" data-target="contact">Contact</a></li>
+        <li><a href="#" class="cta">Start Project</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="card" style="max-width:1100px;margin:0 auto;">
+        <h1>Prodigy Infotech — Task 1: Frontend Onboarding</h1>
+        <p class="lead">Welcome intern! This page contains the official brief for <strong>Task 1</strong> under the <em>Web Development Onboarding</em> theme. Read the objectives, follow the step-by-step instructions, and use the checklist to mark completion. Submit the final files as instructed below.</p>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="card" style="max-width:1100px;margin:0 auto;">
+        <h2 style="color:var(--accent-2)">Task 1 — Overview</h2>
+        <p class="muted">Build a clean, responsive header and landing section using HTML, CSS, and minimal JavaScript. Focus on accessibility, responsive design, and clear documentation.</p>
+
+        <h3 style="margin-top:18px;color:var(--accent-1)">Objectives</h3>
+        <ul class="muted" style="margin-left:18px;line-height:1.8">
+          <li>Create a fixed, accessible navigation bar with responsive behavior.</li>
+          <li>Design a professional landing section with heading, short description, and CTA.</li>
+          <li>Implement smooth scrolling and active link highlighting.</li>
+          <li>Include a short README describing how to run and submit the task.</li>
+        </ul>
+
+        <h3 style="margin-top:18px;color:var(--accent-1)">Deliverables</h3>
+        <ol class="muted" style="margin-left:18px;line-height:1.8">
+          <li><strong>index.html</strong> — single-file prototype or split files (HTML + CSS + JS).</li>
+          <li><strong>README.md</strong> — instructions to run, screenshots (optional), and notes.</li>
+          <li><strong>Optional:</strong> design assets (logo.png), hosted demo link (GitHub Pages).</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="card" style="max-width:1100px;margin:0 auto;">
+        <h2 style="color:var(--accent-1)">Step-by-step Implementation (This Code Explained)</h2>
+
+        <p class="muted">Below is a clear, step-by-step explanation of what this HTML/CSS/JavaScript file contains and how each part works. Follow these steps to run, test, and customise the template.</p>
+
+        <h3 style="margin-top:16px;color:var(--accent-2)">Files & Structure</h3>
+        <ul class="muted" style="margin-left:18px;line-height:1.8">
+          <li><strong>Single file</strong>: This demo is a single <code>index.html</code> containing HTML, embedded CSS (inside &lt;style&gt;) and embedded JS (inside &lt;script&gt;).</li>
+          <li><strong>Optional split</strong>: For production, split into <code>index.html</code>, <code>styles.css</code> and <code>script.js</code>. Keep them in the same folder and include the CSS/JS with &lt;link&gt; and &lt;script src="..."&gt;.</li>
+        </ul>
+
+        <h3 style="margin-top:16px;color:var(--accent-1)">How to run (locally)</h3>
+        <ol class="muted" style="margin-left:18px;line-height:1.8">
+          <li>Save the whole content into a file named <code>index.html</code>.</li>
+          <li>Open the file in a browser: double-click the file or drag it into a browser window.</li>
+          <li>During development use VS Code + <strong>Live Server</strong> extension to auto-reload on save.</li>
+        </ol>
+
+        <h3 style="margin-top:16px;color:var(--accent-2)">HTML structure (quick)</h3>
+        <ul class="muted" style="margin-left:18px;line-height:1.8">
+          <li><code>&lt;header id="navbar"&gt;</code> — contains brand, hamburger button, and the nav list (<code>&lt;ul id="navList"&gt;</code>).</li>
+          <li><code>&lt;main&gt;</code> — multiple full-height sections with ids (<code>home</code>, <code>features</code>, <code>work</code>, <code>team</code>, <code>contact</code>).</li>
+          <li>Each nav link has <code>href="#section-id"</code> and <code>data-target="section-id"</code> used by JavaScript for activation.</li>
+        </ul>
+
+        <h3 style="margin-top:16px;color:var(--accent-1)">CSS (what it controls)</h3>
+        <ul class="muted" style="margin-left:18px;line-height:1.8">
+          <li><strong>Layout & visuals:</strong> colors, gradients, background animation, card appearance, and spacing.</li>
+          <li><strong>Navbar:</strong> fixed position, rounded container, blur/backdrop effect, neon accents and responsive behavior.</li>
+          <li><strong>Responsive rules:</strong> a media query (max-width:880px) converts the nav list into a slide-in panel and shows the hamburger button.</li>
+          <li><strong>Hover & active states:</strong> underline animations for links and glowing CTA style for the action button.</li>
+        </ul>
+
+        <h3 style="margin-top:16px;color:var(--accent-2)">JavaScript (behavior explained)</h3>
+        <ol class="muted" style="margin-left:18px;line-height:1.8">
+          <li><strong>Mobile menu toggle:</strong>
+            <ul>
+              <li>The hamburger button toggles <code>navList.classList.toggle('open')</code> which moves the menu in/out (CSS uses <code>.nav-list.open</code>).</li>
+              <li>ARIA attribute <code>aria-expanded</code> is updated for accessibility.</li>
+            </ul>
+          </li>
+
+          <li><strong>Smooth scrolling:</strong>
+            <ul>
+              <li>Each nav link prevents the default jump and calls <code>element.scrollIntoView({ behavior: 'smooth' })</code> so the page scrolls smoothly to the target section.</li>
+            </ul>
+          </li>
+
+          <li><strong>Active link highlighting:</strong>
+            <ul>
+              <li>An <code>IntersectionObserver</code> watches each section. When a section becomes visible (rootMargin tuned to ~40% from bottom) its corresponding nav link receives the <code>active</code> class.</li>
+            </ul>
+          </li>
+
+          <li><strong>Scroll effects:</strong>
+            <ul>
+              <li>When <code>window.scrollY</code> passes a threshold (<code>SCROLL_Y</code>), the navbar gets a <code>scrolled</code> (or <code>shrink</code>) class to increase shadow / lift the header visually.</li>
+            </ul>
+          </li>
+
+          <li><strong>Keyboard accessibility:</strong>
+            <ul>
+              <li>Pressing <code>Escape</code> closes the mobile nav if it is open.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3 style="margin-top:16px;color:var(--accent-1)">How to customise (quick tips)</h3>
+        <ul class="muted" style="margin-left:18px;line-height:1.8">
+          <li><strong>Change brand:</strong> edit the text inside <code>&lt;h1&gt;NeonWorks&lt;/h1&gt;</code> or replace the logo span with an image.</li>
+          <li><strong>Change colors:</strong> edit CSS variables <code>--accent-1</code>, <code>--accent-2</code>, <code>--accent-3</code> at the top of the &lt;style&gt; block.</li>
+          <li><strong>Adjust mobile breakpoint:</strong> modify the media query (<code>max-width:880px</code>) if you want the mobile menu to trigger earlier/later.</li>
+          <li><strong>Split files:</strong> move CSS into <code>styles.css</code> and JS into <code>script.js</code>, then reference them from the HTML for clearer maintenance.</li>
+        </ul>
+
+        <h3 style="margin-top:16px;color:var(--accent-2)">Testing & Deployment</h3>
+        <ol class="muted" style="margin-left:18px;line-height:1.8">
+          <li>Open the page in Chrome/Firefox/Safari to check visual parity.</li>
+          <li>Use DevTools (F12) → Toggle device toolbar to test mobile behavior and hamburger menu.</li>
+          <li>Check accessibility: keyboard-only navigation (Tab to links, Enter to open), and Esc to close menu.</li>
+          <li>To deploy: push to GitHub and enable GitHub Pages from repository settings, or host on Netlify/Vercel by connecting the repo.</li>
+        </ol>
+
+        <h3 style="margin-top:16px;color:var(--accent-1)">Troubleshooting</h3>
+        <ul class="muted" style="margin-left:18px;line-height:1.8">
+          <li>If smooth scroll doesn't work, confirm links have <code>href="#section-id"</code> and sections have matching <code>id</code>.</li>
+          <li>If the mobile menu doesn't slide, ensure CSS class names match exactly (<code>.nav-list.open</code> and <code>navList.classList.toggle('open')</code>).</li>
+          <li>If IntersectionObserver doesn't mark active links correctly, try adjusting <code>rootMargin</code> (for example <code>'0px 0px -30% 0px'</code>).</li>
+        </ul>
+
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="card" style="max-width:1100px;margin:0 auto;">
+        <h2 style="color:var(--accent-3)">Checklist (mark when done)</h2>
+        <ul class="muted" style="margin-left:18px;line-height:1.8">
+          <li>[ ] index.html created and renders without console errors</li>
+          <li>[ ] Navbar is fixed, accessible, and responsive</li>
+          <li>[ ] Smooth scroll and active link highlighting implemented</li>
+          <li>[ ] README.md added with run & submit instructions</li>
+          <li>[ ] Optional: Deployed demo (GitHub Pages) and link included</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card" style="max-width:1100px;margin:0 auto;">
+        <h2>Submission Instructions</h2>
+        <p class="muted">Zip your project folder (include <code>index.html</code>, optional <code>styles.css</code> or <code>script.js</code>, and <code>README.md</code>) and upload to the internship portal or share a GitHub repo link. In README include: your name, task completed, browser tested, and any known issues.</p>
+
+        <h3 style="margin-top:12px;color:var(--accent-2)">Contact / Support</h3>
+        <p class="muted">For help, contact the mentor at <strong>mentor@prodigyinfotech.example</strong> (replace with real email when available) or mention issues in the repo's Issues tab.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // mobile toggle + scroll effects + active link update
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navList = document.getElementById('navList');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section');
+
+    hamburger.addEventListener('click', () => {
+      const open = navList.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = link.getAttribute('href').slice(1);
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (navList.classList.contains('open')) navList.classList.remove('open');
+      });
+    });
+
+    // navbar lift when scrolled
+    const SCROLL_Y = 60;
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > SCROLL_Y) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled');
+    }, { passive: true });
+
+    // IntersectionObserver: active link
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navLinks.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`.nav-link[data-target="${id}"]`);
+        if (a) a.classList.add('active');
+      });
+    }, { root: null, rootMargin: '0px 0px -40% 0px', threshold: 0 });
+
+    sections.forEach(s => obs.observe(s));
+
+    // close on ESC
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navList.classList.contains('open')) navList.classList.remove('open'); });
+  </script>
+</body>
+</html>
